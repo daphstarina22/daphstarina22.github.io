@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Daphne Starina J — Final-year Electronics & Instrumentation Engineering portfolio: Edge AI, Real-Time ML Systems, Industrial Automation & Control." />
+  <title>Daphne Starina J — Interactive Engineering Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-elevated: #111827;
+      --card: #151e2e;
+      --card-hover: #1a2538;
+      --border: #243047;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-soft: rgba(56, 189, 248, 0.14);
+      --primary-fg: #08121e;
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --warning: #fbbf24;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --primary-soft: rgba(2, 132, 199, 0.1);
+      --primary-fg: #ffffff;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --warning: #d97706;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #08121e;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      transition: 0.18s ease;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text);
+      background: var(--primary-soft);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      transition: 0.18s ease;
+    }
+    .btn:hover { background: var(--card-hover); border-color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { opacity: 0.92; background: var(--primary); }
+
+    /* Sections */
+    main { padding: 36px 0 64px; display: flex; flex-direction: column; gap: 56px; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .ecg-bg {
+      position: absolute;
+      right: -20px;
+      bottom: -10px;
+      width: 520px;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .hero h1 {
+      margin: 16px 0 14px;
+      font-size: clamp(26px, 3.6vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    .hero-desc {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 640px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .metric-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .metric-val {
+      font-size: 24px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .metric-label {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Domain Breakdown Bar */
+    .domain-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .domain-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      transition: 0.18s ease;
+    }
+    .domain-box:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .domain-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .domain-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    /* Two Column Layouts */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .panel-header h3 { margin: 0; font-size: 18px; }
+    .tag-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .timeline-item {
+      border-left: 2px solid var(--primary);
+      padding-left: 16px;
+    }
+    .timeline-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: baseline;
+    }
+    .timeline-top h4 { margin: 0; font-size: 16px; }
+    .mono-date { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    .timeline-sub { font-size: 13px; color: var(--primary); margin: 4px 0 10px; font-weight: 500; }
+    .bullet-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bullet-list strong { color: var(--text); }
+
+    /* Filters & Search */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      transition: 0.16s ease;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--primary); }
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .search-input {
+      min-width: 240px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-metric {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .card-title { margin: 10px 0 2px; font-size: 16.5px; font-weight: 700; }
+    .card-sub { font-size: 12px; color: var(--muted); }
+    .card-summary {
+      margin: 10px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .card-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+    .inspect-link { color: var(--primary); font-weight: 600; }
+    .repo-link { color: var(--muted); text-decoration: underline; }
+    .repo-link:hover { color: var(--text); }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .skill-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .skill-cat {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    /* Info Cards */
+    .sub-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .sub-card + .sub-card { margin-top: 12px; }
+    .sub-card h4 { margin: 0 0 4px; font-size: 14.5px; }
+    .sub-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 8, 15, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .pipeline-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+    .pipe-step {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .pipe-arrow { color: var(--muted); font-size: 12px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 70;
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--primary);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .two-col { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .domain-strip, .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 22px; }
+      .projects-grid, .domain-strip, .skills-grid { grid-template-columns: 1fr; }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">DS</span>
+        <span>
+          Daphne Starina J
+          <span class="brand-sub">B.E. Electronics &amp; Instrumentation · MIT Anna University</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#leadership">Leadership</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn" type="button" aria-label="Toggle color theme">☀ Light</button>
+        <a href="https://github.com/daphstarina22" target="_blank" rel="noopener" class="btn btn-primary">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <svg class="ecg-bg" viewBox="0 0 600 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 100 H120 L145 100 L160 65 L175 135 L195 20 L215 155 L230 100 L265 100 L285 82 L305 100 H420 L445 100 L460 65 L475 135 L495 20 L515 155 L530 100 H600"
+              stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="hero-grid">
+        <div>
+          <span class="status-pill">
+            <span class="status-dot"></span>
+            Final-Year EIE (2023–2027) · CGPA 8.12 · IIT Madras Intern
+          </span>
+          <h1>Deploying real-time ML &amp; Edge AI from sensor hardware to production APIs.</h1>
+          <p class="hero-desc">
+            Final-year Electronics and Instrumentation Engineering student at Madras Institute of Technology, Anna University.
+            I build end-to-end intelligent systems—combining ADC/camera acquisition, signal processing, ONNX/TinyML &amp; XGBoost inference,
+            FastAPI services, and SIL-verified control software.
+          </p>
+          <div class="hero-cta">
+            <a href="https://github.com/daphstarina22" target="_blank" rel="noopener" class="btn btn-primary">Explore GitHub ↗</a>
+            <button class="btn copy-btn" data-copy="2023505010@student.annauniv.edu" type="button">Copy Email</button>
+            <button class="btn copy-btn" data-copy="+91 93456 31936" type="button">+91 93456 31936</button>
+            <a href="#projects" class="btn">Browse 11 Projects ↓</a>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val">99.5%</div>
+            <div class="metric-label">YOLOv11 counterfeit banknote detection accuracy (IIT Madras)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">1.6 ms</div>
+            <div class="metric-label">FastAPI XGBoost fraud scoring latency (PR-AUC 0.994)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">46 Tests</div>
+            <div class="metric-label">AST feature-parity &amp; SPI-mocked Edge ECG suite</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">15 / 15</div>
+            <div class="metric-label">Bit-exact MIL/SIL Embedded Coder PID equivalence</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Domains -->
+    <section aria-label="Core Engineering Domains">
+      <div class="domain-strip">
+        <div class="domain-box">
+          <div class="domain-title">Edge AI &amp; Embedded</div>
+          <div class="domain-meta">Raspberry Pi 4 · ADS1292R · ESP32-CAM · ONNX · TinyML</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 95%"></div></div>
+        </div>
+        <div class="domain-box">
+          <div class="domain-title">ML &amp; Scoring APIs</div>
+          <div class="domain-meta">XGBoost · YOLOv11 · SHAP · FastAPI · Streamlit</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 92%"></div></div>
+        </div>
+        <div class="domain-box">
+          <div class="domain-title">Control &amp; Industrial PLC</div>
+          <div class="domain-meta">Simulink SIL · IEC 61131-3 · CODESYS · OPC UA</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 88%"></div></div>
+        </div>
+        <div class="domain-box">
+          <div class="domain-title">IoT &amp; Full-Stack Telemetry</div>
+          <div class="domain-meta">Firebase RTDB · WebSockets · React / TS · SQLite</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 85%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="experience">
+      <div class="section-head">
+        <div>
+          <h2>Experience &amp; Education</h2>
+          <p>Industry R&amp;D internship, academic foundation, and technical certifications.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Work Experience</h3>
+            <span class="tag-pill">Computer Vision &amp; CIS Hardware</span>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <h4>Indian Institute of Technology Madras (Intern)</h4>
+              <span class="mono-date">May – June 2026</span>
+            </div>
+            <div class="timeline-sub">AI-Powered Banknote Verification Machine · ParvAI Labs &amp; Vortex Engineering</div>
+            <ul class="bullet-list">
+              <li>Built and evaluated a deep learning pipeline with a <strong>YOLOv11</strong> counterfeit classifier for zero-shot fake detection on Indian currency, achieving <strong>99.5% detection accuracy</strong> across real and counterfeit test datasets.</li>
+              <li>Collaborated across image capture, camera/sensor integration, and Python preprocessing for a real-time computer vision pipeline.</li>
+              <li>Reverse-engineered an existing BVM machine, including its contact image sensing (CIS) hardware, to inform sensor placement and illumination design.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Education &amp; Certifications</h3>
+            <span class="tag-pill">CGPA 8.12</span>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <h4>Madras Institute of Technology, Anna University</h4>
+              <span class="mono-date">Aug 2023 – July 2027</span>
+            </div>
+            <div class="timeline-sub">B.E. Electronics and Instrumentation Engineering</div>
+            <p style="margin:0 0 18px; font-size:13.5px; color:var(--muted);">
+              Coursework and research focused on instrumentation, embedded hardware, control systems, and applied machine learning.
+            </p>
+          </div>
+          <div class="two-col" style="gap:12px;">
+            <div class="sub-card">
+              <h4>e-Yantra, IIT Bombay</h4>
+              <p>Embedded Systems and Robotics</p>
+            </div>
+            <div class="sub-card" style="margin-top:0;">
+              <h4>NPTEL Certification</h4>
+              <p>Python for Data Science</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Showcase -->
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <h2>Featured Projects &amp; GitHub Repositories</h2>
+          <p>Filter by domain, search keywords, or click any project card to inspect its architecture pipeline.</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-group" id="filter-group">
+          <button class="filter-btn active" data-filter="all" type="button">All (11)</button>
+          <button class="filter-btn" data-filter="edge-ai" type="button">Edge AI &amp; Embedded</button>
+          <button class="filter-btn" data-filter="ml-fintech" type="button">ML &amp; FinTech</button>
+          <button class="filter-btn" data-filter="control-sim" type="button">Automation &amp; Control</button>
+          <button class="filter-btn" data-filter="iot-hw" type="button">IoT &amp; Hardware</button>
+        </div>
+        <input id="project-search" class="search-input" type="search" placeholder="Search projects, stack (e.g. ONNX, XGBoost, PLC)..." aria-label="Search projects" />
+      </div>
+
+      <div id="projects-grid" class="projects-grid"></div>
+      <p id="empty-state" style="display:none; text-align:center; color:var(--muted); padding:28px 0; font-size:14px;">
+        No projects match your current filter or search query.
+      </p>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3>Technical Stack</h3>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Tools used across production prototypes, firmware, and verification suites.</p>
+          </div>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <div class="skill-cat">Machine Learning &amp; AI</div>
+            <div class="chip-row">
+              <span class="chip">XGBoost</span>
+              <span class="chip">YOLOv11</span>
+              <span class="chip">SHAP</span>
+              <span class="chip">ONNX Runtime</span>
+              <span class="chip">scikit-learn</span>
+              <span class="chip">TinyML / Edge Impulse</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <div class="skill-cat">Embedded &amp; IoT</div>
+            <div class="chip-row">
+              <span class="chip">Raspberry Pi 4 / Pico</span>
+              <span class="chip">ESP32 / ESP32-CAM</span>
+              <span class="chip">ADS1292R SPI</span>
+              <span class="chip">Firebase RTDB</span>
+              <span class="chip">CODESYS PLC</span>
+              <span class="chip">OPC UA / Node-RED</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <div class="skill-cat">Simulation &amp; Control</div>
+            <div class="chip-row">
+              <span class="chip">MATLAB / Simulink</span>
+              <span class="chip">Embedded Coder (SIL)</span>
+              <span class="chip">IEC 61131-3 PLC</span>
+              <span class="chip">LabVIEW</span>
+              <span class="chip">Proteus</span>
+              <span class="chip">eSIM</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <div class="skill-cat">Programming &amp; Services</div>
+            <div class="chip-row">
+              <span class="chip">Python</span>
+              <span class="chip">C</span>
+              <span class="chip">SQL / SQLite</span>
+              <span class="chip">FastAPI / WebSockets</span>
+              <span class="chip">React / TypeScript</span>
+              <span class="chip">Streamlit / Tkinter</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership & Achievements -->
+    <section id="leadership">
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Positions of Responsibility</h3>
+            <span class="tag-pill">Campus Leadership</span>
+          </div>
+          <div class="sub-card">
+            <div class="timeline-top">
+              <h4>Placement Representative</h4>
+              <span class="mono-date">2023 – Present</span>
+            </div>
+            <p>Coordinated with the MIT Anna University placement cell to facilitate campus recruitment and streamline communication between students and recruiters.</p>
+          </div>
+          <div class="sub-card">
+            <div class="timeline-top">
+              <h4>General Secretary — MIT Variety Club</h4>
+              <span class="mono-date">Aug 2024 – Present</span>
+            </div>
+            <p>Organised inter-college events and culturals, held team leadership roles, and created digital content for the club's Instagram handle.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Achievements &amp; Hackathons</h3>
+            <span class="tag-pill">Recognition</span>
+          </div>
+          <div class="sub-card">
+            <div class="timeline-top">
+              <h4>Tata Technologies InnoVent 2026 Hackathon</h4>
+              <span class="mono-date">EdgeAI / TinyML</span>
+            </div>
+            <p>Built an EdgeAI gesture detector for OSHA-mandatory crane-operator hand signals on ESP32-CAM; created the dataset from scratch and deployed via Edge Impulse.</p>
+          </div>
+          <div class="sub-card">
+            <div class="timeline-top">
+              <h4>1st Place — Bookbate Debate Competition</h4>
+              <span class="mono-date">Book Readers Club MIT</span>
+            </div>
+            <p>Won first place in the Bookbate debate competition organized by the Book Readers Club at MIT.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>Daphne Starina J · Interactive Engineering Portfolio</span>
+    <span>github.com/daphstarina22 · 2023505010@student.annauniv.edu</span>
+  </footer>
+
+  <!-- Project Architecture Modal -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px;">
+        <div>
+          <span id="modal-badge" class="tag-pill"></span>
+          <h3 id="modal-title" style="margin:10px 0 4px; font-size:22px;"></h3>
+          <div id="modal-sub" style="font-size:13px; color:var(--muted);"></div>
+        </div>
+        <button id="modal-close" class="btn" type="button">Close ✕</button>
+      </div>
+
+      <p id="modal-summary" style="margin:0; font-size:14.5px; line-height:1.65;"></p>
+
+      <div>
+        <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:8px;">
+          System Pipeline
+        </div>
+        <div id="modal-pipeline" class="pipeline-flow"></div>
+      </div>
+
+      <div>
+        <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:8px;">
+          Verified Implementation Highlights
+        </div>
+        <ul id="modal-highlights" class="bullet-list"></ul>
+      </div>
+
+      <div id="modal-tags" class="chip-row"></div>
+
+      <div id="modal-actions" style="display:flex; justify-content:flex-end; gap:10px; padding-top:8px; border-top:1px solid var(--border);"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: "ecg-edge",
+        title: "ECG Arrhythmia Edge AI",
+        subtitle: "Capstone · Drone-Based Arrhythmia Assessment System (Aug 2025 – Present)",
+        category: "edge-ai",
+        categoryLabel: "Edge AI & Embedded",
+        metric: "46 Tests · 5.000 s",
+        repo: "https://github.com/daphstarina22/ecg-arrhythmia-edge-ai",
+        summary: "Raspberry Pi 4 + ADS1292R 24-bit ECG acquisition and ONNX Runtime classification cascade with a Tk touchscreen HMI, fail-loud hardware checks, and companion drone-dispatch telemetry.",
+        pipeline: ["ADS1292R 500 SPS", "18/25 Resample → 360 Hz", "50 Hz Notch + 0.5–40 Hz BP", "Quality Gate", "ONNX M1 + M2 Cascade", "Policy B Decision + HMI"],
+        highlights: [
+          "One-cycle deterministic state machine (IDLE → ACQUIRING 5.000 s → PROCESSING → IDLE) with 2500-sample capture and DRDY/lost-sample timing guards.",
+          "Policy B cascade combines Shockable screening (M1) and 4-class rhythm classification (M2: NSR, TACHY, BRADY_ASY, VENTRICULAR), plus gated Tier 3 PVC/AFib screeners.",
+          "Explicit decision table surfaces CONFLICT instead of silently resolving disagreements; verified by 46 tests including AST feature parity and fake SPI/GPIO clocks.",
+          "Capstone mobile app dispatches the drone on demand and transmits patient ECG data to the nearest hospital."
+        ],
+        tags: ["Python", "ONNX Runtime", "XGBoost", "Raspberry Pi 4", "ADS1292R SPI", "Tkinter", "Pytest"]
+      },
+      {
+        id: "vigil-fraud",
+        title: "VIGIL — Behavioral AI Risk Manager",
+        subtitle: "Real-Time Fraud-Spike & Account-Takeover (ATO) Detector",
+        category: "ml-fintech",
+        categoryLabel: "ML & FinTech",
+        metric: "PR-AUC 0.994 · 1.6 ms",
+        repo: "https://github.com/daphstarina22/risk-managerbydaph",
+        summary: "Production-oriented XGBoost ATO classifier profiling per-user spending z-scores fused with transaction velocity and device trust, served via FastAPI with local SHAP explainability.",
+        pipeline: ["User Baseline z-score", "Velocity & Device Signals", "XGBoost Classifier", "Cost Threshold (₹150 vs ₹8k)", "SHAP Explainer", "FastAPI (1.6 ms) + Audit"],
+        highlights: [
+          "96.7% precision/recall and 0.994 PR-AUC validated via 5-fold cross-validation, using cold-start population priors for unseen accounts.",
+          "Asymmetric cost-weighted thresholding enforces bounded decisions (allow, review, block) with a thread-safe safety cap.",
+          "Two-tab Streamlit dashboard, append-only audit trail, and FastAPI scoring service achieving 1.6 ms inference latency."
+        ],
+        tags: ["Python", "XGBoost", "SHAP", "FastAPI", "Streamlit", "scikit-learn"]
+      },
+      {
+        id: "polaris",
+        title: "POLARIS — Autonomous Ocean Platform",
+        subtitle: "Smart India Hackathon (SIH) Closed-Loop Mission Control MVP",
+        category: "edge-ai",
+        categoryLabel: "Edge AI & Embedded",
+        metric: "2 Hz WebSocket · SQLite",
+        repo: "https://github.com/daphstarina22/polaris",
+        summary: "Closed-loop, fault-aware mission controller for an autonomous sailing ocean-observation platform with energy-adaptive sampling and offline backlog buffering.",
+        pipeline: ["Surface + Reference CTD", "Fault & Hysteresis Check", "Energy SoC Governor", "SQLite Backlog Buffer", "FastAPI /ws/telemetry", "React + TS 5-View UI"],
+        highlights: [
+          "Cross-references primary surface conductivity against a reference CTD under spatio-temporal matching, commanding targeted burst sampling on suspect faults.",
+          "Adapts sampling rates and telemetry priorities dynamically from battery state of charge (SoC).",
+          "Includes transparent audit logs, comms dropout buffering with burst recovery, and a 10-step SIH Judge Demo tour."
+        ],
+        tags: ["Python", "FastAPI", "WebSockets", "React", "TypeScript", "SQLite"]
+      },
+      {
+        id: "smart-logic-builder",
+        title: "Smart Logic Builder (HMI Graphics)",
+        subtitle: "AI Compiler from IEC 61131-3 PLC Logic to SCADA SVG",
+        category: "control-sim",
+        categoryLabel: "Automation & Control",
+        metric: "5 PLC Formats → SVG",
+        repo: "https://github.com/daphstarina22/hmi_graphics",
+        summary: "Compiler-inspired pipeline converting PLC control programs into a vendor-agnostic Intermediate Representation and ISA-5.1 SVG HMI graphics with SCADA tag bindings.",
+        pipeline: ["PLCopen / ST / LD / FBD / SFC", "AST & Tag Parser", "Pydantic IR Validator", "LLM + ISA-5.1 Mapper", "SVG + Tag Bindings", "Ignition / WinCC Export"],
+        highlights: [
+          "Ingests PLCopen TC6 XML, Structured Text, Ladder Diagram, Function Block Diagram, and Sequential Function Chart programs.",
+          "Normalizes tags, devices, control loops, and alarms in Pydantic IR with referential-integrity validation.",
+          "Combines LLM reasoning with deterministic ISA-5.1 heuristics to render P&ID SVGs and SCADA export bindings."
+        ],
+        tags: ["Python", "IEC 61131-3", "Pydantic", "LLM + Heuristics", "SVG", "SCADA"]
+      },
+      {
+        id: "pid-sil",
+        title: "PID Software-in-the-Loop (SIL) Suite",
+        subtitle: "Simulink Embedded Coder Verification Framework",
+        category: "control-sim",
+        categoryLabel: "Automation & Control",
+        metric: "15 / 15 Bit-Exact SIL",
+        repo: "https://github.com/daphstarina22/PID_SIL_Project",
+        summary: "Automated MATLAB/Simulink pipeline generating embedded C code for PID process controllers and verifying bit-exact MIL/SIL equivalence across 15 test cases.",
+        pipeline: ["pidtune / Setup", "Simulink Model (ode4)", "MIL Golden Baseline", "Embedded Coder C", "SIL Execution (15 Cases)", "SIL_Report.html"],
+        highlights: [
+          "Programmatically constructs PID_Controller.slx (fixed-step ode4, Ts = 0.01 s) and compiles Embedded Coder C code.",
+          "Executes 15 test vectors (TC_001–TC_015) across multiple plant models, verifying bit-exact MIL/SIL equivalence.",
+          "Exports per-case comparison plots, summary charts, and a complete HTML verification report."
+        ],
+        tags: ["MATLAB", "Simulink", "Embedded Coder", "Embedded C", "SIL Verification"]
+      },
+      {
+        id: "pid-steering",
+        title: "Bicycle-Model PID Steering Control",
+        subtitle: "Autonomous Path-Following Controller in Simulink",
+        category: "control-sim",
+        categoryLabel: "Automation & Control",
+        metric: "Continuous-Time ode4",
+        repo: "https://github.com/daphstarina22/PID-Steering-Control",
+        summary: "Simulink lateral steering controller built around a continuous-time bicycle kinematic model for autonomous path tracking.",
+        pipeline: ["Reference Path", "Nearest-Point Error", "Filtered-Derivative PID", "Steering Angle δ", "Bicycle Derivatives", "ode4 Integrators (x,y,ψ)"],
+        highlights: [
+          "Outputs derivatives into genuine Simulink Integrator blocks (x, y, psi) to avoid algebraic loops under ode4 Runge-Kutta integration.",
+          "Uses filtered derivative transfer functions s/(0.01s + 1) alongside nearest-point path error calculation."
+        ],
+        tags: ["MATLAB", "Simulink", "Control Systems", "Bicycle Kinematics"]
+      },
+      {
+        id: "crane-tinyml",
+        title: "EdgeAI Crane Hand-Signal Detector",
+        subtitle: "Tata Technologies InnoVent 2026 Hackathon",
+        category: "edge-ai",
+        categoryLabel: "Edge AI & Embedded",
+        metric: "ESP32-CAM · TinyML",
+        repo: null,
+        summary: "Real-time EdgeAI gesture recognition system detecting OSHA-mandatory crane-operator hand signals directly on an ESP32-CAM module.",
+        pipeline: ["Custom Image Dataset", "Edge Impulse Training", "Model Quantization", "ESP32-CAM Capture", "On-Device Inference"],
+        highlights: [
+          "Built and labeled the OSHA crane-operator hand-signal dataset from scratch.",
+          "Trained and deployed a TinyML vision classifier via Edge Impulse for real-time on-device inference."
+        ],
+        tags: ["TinyML", "Edge Impulse", "ESP32-CAM", "Computer Vision"]
+      },
+      {
+        id: "aquarium-iot",
+        title: "IoT-Enabled Aquarium & Feeding System",
+        subtitle: "ESP32 + Firebase Automated Aquaculture Controller",
+        category: "iot-hw",
+        categoryLabel: "IoT & Hardware",
+        metric: "ESP32 + Firebase",
+        repo: null,
+        summary: "Automated fish-feeding and water-circulation system on ESP32 synchronized with Firebase Realtime Database and a companion mobile app.",
+        pipeline: ["Load-Cell Sensing", "ESP32 Firmware", "Firebase RTDB Sync", "Servo Feeder + Pump", "Mobile Control App"],
+        highlights: [
+          "Combines load-cell food-quantity sensing with servo actuation for scheduled, portioned feeding.",
+          "Companion mobile app provides real-time food tracking and automated water circulation control."
+        ],
+        tags: ["ESP32", "Firebase", "Load Cell", "Servo Control", "Mobile App"]
+      },
+      {
+        id: "opcua-nodered",
+        title: "Low-Code Machine Health Monitoring",
+        subtitle: "CODESYS PLC + OPC UA + Node-RED Telemetry",
+        category: "control-sim",
+        categoryLabel: "Automation & Control",
+        metric: "OPC UA · Low-Code",
+        repo: null,
+        summary: "Industrial condition-monitoring pipeline streaming live machine health data from a CODESYS PLC to a Node-RED dashboard via OPC UA.",
+        pipeline: ["CODESYS PLC Tags", "OPC UA Server", "Node-RED Client Flow", "Condition Dashboard"],
+        highlights: [
+          "Exposed real-time PLC telemetry over standardized OPC UA without custom backend server code.",
+          "Built live condition monitoring dashboards and status alerts in Node-RED."
+        ],
+        tags: ["CODESYS PLC", "OPC UA", "Node-RED", "Industrial IoT"]
+      },
+      {
+        id: "pico-pid-servo",
+        title: "Microcontroller PID Servo System",
+        subtitle: "Closed-Loop Embedded Control on Raspberry Pi Pico",
+        category: "iot-hw",
+        categoryLabel: "IoT & Hardware",
+        metric: "Raspberry Pi Pico",
+        repo: null,
+        summary: "Digital PID feedback controller implemented on Raspberry Pi Pico for precise closed-loop servo motor positioning.",
+        pipeline: ["Setpoint Command", "RP2040 PID Loop", "PWM Drive Signal", "Servo Actuator", "Feedback Loop"],
+        highlights: [
+          "Implemented real-time discrete PID control on RP2040 microcontroller hardware.",
+          "Tuned control gains for smooth, responsive angular tracking."
+        ],
+        tags: ["Raspberry Pi Pico", "PID Control", "Embedded Systems"]
+      },
+      {
+        id: "mq3-alcohol",
+        title: "MQ-3 Analog Alcohol Detector",
+        subtitle: "Hardware Sensor & Op-Amp Comparator Circuit",
+        category: "iot-hw",
+        categoryLabel: "IoT & Hardware",
+        metric: "MQ-3 + IC 741",
+        repo: null,
+        summary: "Low-cost analog alcohol detection circuit built using an MQ-3 gas sensor and an IC 741 operational amplifier wired as a voltage comparator.",
+        pipeline: ["MQ-3 Gas Sensor", "Voltage Divider Ref", "IC 741 Comparator", "Threshold Alert Output"],
+        highlights: [
+          "Interfaced MQ-3 analog sensing stage with a calibrated threshold reference.",
+          "Used IC 741 op-amp comparator for reliable hardware-level threshold detection."
+        ],
+        tags: ["MQ-3 Sensor", "IC 741 Op-Amp", "Analog Electronics"]
+      }
+    ];
+
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    const grid = document.getElementById("projects-grid");
+    const emptyState = document.getElementById("empty-state");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const searchInput = document.getElementById("project-search");
+    const modal = document.getElementById("project-modal");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function renderProjects() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = PROJECTS.filter(p => {
+        const matchesCat = activeFilter === "all" || p.category === activeFilter;
+        const haystack = [p.title, p.subtitle, p.summary, ...p.tags, ...p.highlights].join(" ").toLowerCase();
+        return matchesCat && (!q || haystack.includes(q));
+      });
+
+      emptyState.style.display = filtered.length ? "none" : "block";
+      grid.innerHTML = filtered.map(p => `
+        <article class="project-card" data-id="${p.id}" tabindex="0" role="button" aria-label="Inspect ${p.title}">
+          <div>
+            <div class="card-top">
+              <span class="tag-pill">${p.categoryLabel}</span>
+              <span class="card-metric">${p.metric}</span>
+            </div>
+            <h3 class="card-title">${p.title}</h3>
+            <div class="card-sub">${p.subtitle}</div>
+            <p class="card-summary">${p.summary}</p>
+          </div>
+          <div>
+            <div class="chip-row" style="margin-bottom:12px;">
+              ${p.tags.slice(0, 4).map(t => `<span class="chip">${t}</span>`).join("")}
+            </div>
+            <div class="card-footer">
+              <span class="inspect-link">Inspect pipeline →</span>
+              ${p.repo
+                ? `<a class="repo-link" href="${p.repo}" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub ↗</a>`
+                : `<span style="color:var(--muted);">Hardware / Hackathon</span>`}
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".project-card").forEach(card => {
+        card.addEventListener("click", () => openModal(card.dataset.id));
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openModal(card.dataset.id);
+          }
+        });
+      });
+    }
+
+    function openModal(id) {
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("modal-badge").textContent = `${p.categoryLabel} · ${p.metric}`;
+      document.getElementById("modal-title").textContent = p.title;
+      document.getElementById("modal-sub").textContent = p.subtitle;
+      document.getElementById("modal-summary").textContent = p.summary;
+      document.getElementById("modal-pipeline").innerHTML = p.pipeline
+        .map((step, i) => `<span class="pipe-step">${step}</span>${i < p.pipeline.length - 1 ? '<span class="pipe-arrow">→</span>' : ''}`)
+        .join("");
+      document.getElementById("modal-highlights").innerHTML = p.highlights.map(h => `<li>${h}</li>`).join("");
+      document.getElementById("modal-tags").innerHTML = p.tags.map(t => `<span class="chip">${t}</span>`).join("");
+      document.getElementById("modal-actions").innerHTML = p.repo
+        ? `<a class="btn btn-primary" href="${p.repo}" target="_blank" rel="noopener">Open Repository on GitHub ↗</a>`
+        : `<span style="font-size:12.5px; color:var(--muted); align-self:center;">Academic / Hardware Project</span>`;
+      modal.classList.add("open");
+    }
+
+    function closeModal() { modal.classList.remove("open"); }
+
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderProjects();
+      });
+    });
+
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderProjects();
+    });
+
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const val = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(val);
+          showToast(`Copied: ${val}`);
+        } catch {
+          showToast(val);
+        }
+      });
+    });
+
+    const themeBtn = document.getElementById("theme-toggle");
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeBtn.textContent = theme === "dark" ? "☀ Light" : "🌙 Dark";
+      try { localStorage.setItem("portfolio-theme", theme); } catch {}
+    }
+    try {
+      const saved = localStorage.getItem("portfolio-theme");
+      if (saved === "light" || saved === "dark") applyTheme(saved);
+    } catch {}
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    renderProjects();
+  </script>
+</body>
+</html>
